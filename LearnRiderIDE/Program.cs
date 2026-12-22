@@ -13,6 +13,6 @@ var cars = new List<Car>
 
 foreach (var car in cars)
 {
-    Console.WriteLine( car.ToString());
+    Console.WriteLine( car);
 }
 
