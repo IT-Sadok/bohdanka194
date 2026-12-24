@@ -1,17 +1,27 @@
 # Навчальний прогрес
 stages_version: 1
-Етап: oop-console — C# і ООП у консольному застосунку (verified, в процесі — критерії етапу ще не закриті), 2026-12-21
-Докази: LearnRiderIDE — абстрактний Car + Audi : Car з base(...), record Person, init-властивості, Models/ з namespace.
-  Питання 1 (abstract vs інтерфейс) — зараховано; уточнено: інтерфейс має властивості, але не поля/конструктор; один базовий клас, багато інтерфейсів.
-  Питання 2 (додати Bmw без змін у Program.cs) — зараховано: virtual-метод у Car + override у нащадках.
-Прогалини: немає інтерфейсів, enum, Dictionary (List<Car> вже є); немає меню CRUD; Console не відокремлений від логіки; немає обробки некоректного вводу;
-  у Person.cs другий клас Program з Main поруч із top-level statements у Program.cs.
-Зараз роблю: дрібні правки з рев'ю → консольний «Автопарк» (CRUD над List<Car>, enum, окремий клас вводу/виводу)
-  Критерії готовності: логіка не знає про Console; типи/статуси — enum; некоректний ввід не валить програму; немає «класу на все»; зрозумілі імена.
-Міні-задача: Bmw : Car + поліморфний опис авто, Program.cs виводить список авто одним циклом (30 хв, без AI) — 2026-12-21 зроблено 3 з 4 пунктів
-  (Bmw, virtual WriteInfo + override з base, List<Car> + один цикл, protected-конструктор у Car). Лишилось: другий Main у Person.cs.
-  Пояснення: override vs new — «надрукує версію Car, бо змінна типу Car» — зараховано.
-  Зауваження з рев'ю: назва WriteInfo нічого не пише (→ GetInfo/Describe або ToString); зайвий окремий вивід audi і "Hello, World!"; Bmw з primary constructor, Audi — класичний.
-  Примітка: збирається в Rider; у терміналі SDK 10, а проєкт net11.0 → NETSDK1045.
+Етап: files-json — Файли, JSON, колекції та LINQ (в процесі), 2026-12-24
+Попередній: oop-console — C# і ООП у консольному застосунку (verified; усі критерії закриті 2026-12-24)
+
+Докази етапу 1:
+  Питання: abstract vs інтерфейс — зараховано; override vs new — зараховано; додати Bmw без змін у Program.cs (virtual + override) — зараховано.
+  Міні-задача (Bmw, поліморфний опис, List<Car> + один цикл) — зроблено 2026-12-21.
+  «Автопарк»: CarMarket (без Console, видає Id через ++LatestId, Find/Remove -> bool, GetAll -> IReadOnlyList),
+  DisplayMenu (while-цикл, switch з default, TryParse, ReadEnum і InputYear питають ще раз), enum CarBodyType/FuelType,
+  CarMarket створюється в Program.cs і передається в меню; 0 попереджень; без закоментованого коду.
+  Питання 2026-12-24: ReadEnum — частково («TEnum is enum and struct»: назвала обмеження, не пояснила навіщо; while(true) — без відповіді);
+  GetAll()[0].Year = 1900 — частково («компілюється»; не сказала, що змінює реальний об'єкт). Повторити: generic constraints, reference types.
+  Дрібниці: ChangeYear мовчить на нечисловий id; DeleteCar на «abc» каже «Car 0 not found»; повідомлення про рік не називає діапазон;
+  _cars можна зробити List<Car>.
+
+Зараз роблю: збереження «Автопарку» в JSON (етап 2)
+  Критерії готовності: доступ до файлу в одному класі-сховищі (не в DisplayMenu); завантаження при старті + збереження
+  з маркою та IsQuattro/IsXDrive; помилка файлу — зрозуміле повідомлення, без catch {}; шлях до файлу в одному місці;
+  LINQ-звіт (наприклад GroupBy за FuelType).
+  Рішення 2026-12-24: save/load викликає Program.cs (причину не назвала); файловий код — в окремому класі-сховищі.
+  Зараз: JSON пишеться прямо в DisplayMenu при виході; марка і IsQuattro/IsXDrive не зберігаються; завантаження нема.
+
+Примітка: SDK 11 у ~/.dotnet (у /usr/local/share/dotnet лише SDK 10 → NETSDK1045).
 Історія: 2026-12-11 oop-console self-reported
   2026-12-21 oop-console verified (міні-задача + пояснення)
+  2026-12-24 oop-console — усі критерії закриті; старт files-json

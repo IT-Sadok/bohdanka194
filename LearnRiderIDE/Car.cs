@@ -1,18 +1,27 @@
+using LearnRiderIDE.Enums;
+
 namespace LearnRiderIDE;
 
 public abstract class Car
 {
-    public string ModelName { get; init; }
+    public int Id { get; internal set; }
+    public string ModelName { get; set; }
     public int Year { get; set; }
+    public CarBodyType BodyType { get; set; }
+    public FuelType FuelType { get; set; }
+
+    protected Car(string modelName, int year, CarBodyType bodyType, FuelType fuelType)
+    {
+        ModelName = modelName;
+        Year = year;
+        BodyType = bodyType;
+        FuelType = fuelType;
+    }
 
     public override string ToString()
     {
-        return "ModelName: " + ModelName + ", Year: " + Year;
-    }
-
-    protected Car(int year, string modelName)
-    {
-        Year = year;
-        ModelName = modelName;
+        return "Id: " + Id + ", Brand: " + GetType().Name + ", ModelName: " + ModelName + ", Year: " + Year 
+               + ", BodyType: " + BodyType 
+               + ", FuelType: " + FuelType;
     }
 }
