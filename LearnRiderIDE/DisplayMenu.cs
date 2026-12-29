@@ -1,4 +1,3 @@
-using System.Text.Json;
 using LearnRiderIDE.Enums;
 using LearnRiderIDE.Models;
 using static System.Int32;
@@ -28,8 +27,15 @@ public class DisplayMenu
                     DeleteCar(carMarket);
                     break;
                 case "5":
-                    var json = JsonSerializer.Serialize(carMarket.GetAll());
-                    File.WriteAllText("cars.json", json);
+                    ShowCarsPerFuelType(carMarket);
+                    break;
+                case "6":
+                    var isSaved = Storage.SaveToFile(Constants.CarsJsonFileName, carMarket);
+                    if (!isSaved)
+                    {
+                        Console.WriteLine("Exit without saving.");
+                    }
+
                     return;
                 default:
                     Console.WriteLine("Invalid input");
@@ -37,7 +43,7 @@ public class DisplayMenu
             }
         }
     }
-    
+
     private void DisplayOptions()
     {
         Console.WriteLine("Choose an option");
@@ -45,9 +51,10 @@ public class DisplayMenu
         Console.WriteLine("2. Add car");
         Console.WriteLine("3. Change the year");
         Console.WriteLine("4. Delete car");
-        Console.WriteLine("5. Exit");
+        Console.WriteLine("5. Show how many cars per fuel type");
+        Console.WriteLine("6. Exit");
     }
-    
+
     private void ShowAllCarsInfo(CarMarket carMarket)
     {
         var cars = carMarket.GetAll();
@@ -89,6 +96,7 @@ public class DisplayMenu
             Console.WriteLine($"Car {recordId} not found.");
             return;
         }
+
         var newYear = InputYear();
         car.Year = newYear;
     }
@@ -103,17 +111,32 @@ public class DisplayMenu
             Console.WriteLine($"Invalid id {input}.");
             return;
         }
-        
-        var isRemoved =  carMarket.Remove(recordId);
-        Console.WriteLine($"{(isRemoved? $"Car {recordId} removed successfully" : $"Car {recordId}  not found.")}");
+
+        var isRemoved = carMarket.Remove(recordId);
+        Console.WriteLine($"{(isRemoved ? $"Car {recordId} removed successfully" : $"Car {recordId} not found.")}");
     }
-    
+
+    private void ShowCarsPerFuelType(CarMarket carMarket)
+    {
+        var cars = carMarket.GetAll();
+        var countPerFuelType = cars
+            .GroupBy(c => c.FuelType)
+            .Select(c => new { FuelType = c.Key, Count = c.Count() })
+            .OrderBy(c => c.FuelType)
+            .ToList();
+
+        foreach (var item in countPerFuelType)
+        {
+            Console.WriteLine($"{item.Count} cars with {item.FuelType} fuel type.");
+        }
+    }
+
     private string InputModelName()
     {
         Console.WriteLine("Please input model name");
-        return Console.ReadLine()?? string.Empty;
+        return Console.ReadLine() ?? string.Empty;
     }
-    
+
     private CarBodyType InputCarBodyType()
     {
         return ReadEnum<CarBodyType>($"Please input car body type.");
@@ -123,13 +146,13 @@ public class DisplayMenu
     {
         return ReadEnum<FuelType>($"Please input fuel type.");
     }
-    
+
     private bool InputIsAllWheelDrive()
     {
         Console.WriteLine("Press 1 if car is all wheel drive.");
         return Console.ReadLine() == "1";
     }
-    
+
     // Works with any enum whose underlying type is int (the default)
     private static TEnum ReadEnum<TEnum>(string prompt) where TEnum : struct, Enum
     {
@@ -164,7 +187,7 @@ public class DisplayMenu
             return (TEnum)Enum.ToObject(typeof(TEnum), number);
         }
     }
-    
+
     private int InputYear()
     {
         Console.WriteLine("Please input year. Better 1950 and current year.");
@@ -177,12 +200,12 @@ public class DisplayMenu
                 throw new InvalidOperationException("No input available.");
             }
 
-            if (!TryParse(input, out int number) || number < 1950 || number >= DateTime.Now.Year)
+            if (!TryParse(input, out int number) || number < 1950 || number > DateTime.Now.Year)
             {
-                Console.WriteLine("Invalid input: please enter a valid year of car.");
+                Console.WriteLine($"Invalid input: please enter a valid year of car from 1950 to {DateTime.Now.Year}.");
                 continue;
             }
-            
+
             return number;
         }
     }

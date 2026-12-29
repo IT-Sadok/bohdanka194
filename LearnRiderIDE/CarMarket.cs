@@ -2,28 +2,39 @@ namespace LearnRiderIDE;
 
 public class CarMarket
 {
-    private int LatestId { get; set; }
-    private readonly List<Car> _cars  = new();
+    public int LatestId { get; private set; }
+    private IList<Car> Cars { get; set; }
+
+    public CarMarket()
+    {
+        Cars = new List<Car>();
+    }
+    
+    public CarMarket(int latestId, IList<Car> cars)
+    {
+        LatestId = latestId;
+        Cars = cars;
+    }
 
     public void Add(Car car)
     {
-        car.Id =  ++LatestId;
-        _cars.Add(car);
+        car.Id = ++LatestId;
+        Cars.Add(car);
     }
 
     public IReadOnlyList<Car> GetAll()
     {
-        return _cars.AsReadOnly();
+        return Cars.AsReadOnly();
     }
 
     public Car? Find(int id)
     {
-        return _cars.FirstOrDefault(c => c.Id == id);
+        return Cars.FirstOrDefault(c => c.Id == id);
     }
-    
+
     public bool Remove(int id)
     {
         var car = Find(id);
-        return car != null && _cars.Remove(car);
+        return car != null && Cars.Remove(car);
     }
 }

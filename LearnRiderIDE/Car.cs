@@ -1,9 +1,14 @@
+using System.Text.Json.Serialization;
 using LearnRiderIDE.Enums;
+using LearnRiderIDE.Models;
 
 namespace LearnRiderIDE;
 
+[JsonDerivedType(typeof(Audi),"audi")]
+[JsonDerivedType(typeof(Bmw),"bmw")]
 public abstract class Car
 {
+    [JsonInclude]
     public int Id { get; internal set; }
     public string ModelName { get; set; }
     public int Year { get; set; }

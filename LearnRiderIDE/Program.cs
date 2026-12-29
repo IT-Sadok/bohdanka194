@@ -1,6 +1,6 @@
 ﻿using LearnRiderIDE;
 
-var carMarket = new CarMarket();
+var carMarket = Storage.GetFromFile(Constants.CarsJsonFileName);
 
 var menu = new DisplayMenu();
 menu.MainMenu(carMarket);
